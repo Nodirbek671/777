@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oshxona Restaran</title>
+    <style>
+        /* Umumiy stillar */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Sarlavha va navigatsiya */
+        header {
+            background: linear-gradient(135deg, #d4a574 0%, #b8860b 100%);
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+        
+        .logo span {
+            color: #8B4513;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 1.5rem;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: #8B4513;
+        }
+        
+        /* Hero qismi */
+        .hero {
+            background: url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80') no-repeat center center/cover;
+            height: 70vh;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: #8B4513;
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background 0.3s;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background: #A0522D;
+        }
+        
+        /* Bo'limlar */
+        section {
+            padding: 5rem 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: #8B4513;
+            margin-bottom: 1rem;
+        }
+        
+        .section-title p {
+            color: #666;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        /* Menyu */
+        .menu-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .menu-item {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        
+        .menu-item:hover {
+            transform: translateY(-10px);
+        }
+        
+        .menu-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        .menu-item-content {
+            padding: 1.5rem;
+        }
+        
+        .menu-item h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: #8B4513;
+        }
+        
+        .menu-item p {
+            color: #666;
+            margin-bottom: 1rem;
+        }
+        
+        .price {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .price span {
+            font-weight: bold;
+            color: #8B4513;
+            font-size: 1.2rem;
+        }
+        
+        /* Xizmatlar */
+        .services {
+            background: #f5f5f5;
+        }
+        
+        .service-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        
+        .service-item {
+            text-align: center;
+            padding: 2rem 1rem;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .service-item i {
+            font-size: 3rem;
+            color: #8B4513;
+            margin-bottom: 1rem;
+        }
+        
+        .service-item h3 {
+            margin-bottom: 1rem;
+            color: #333;
+        }
+        
+        /* Kontakt */
+        .contact-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+        }
+        
+        .contact-info h3 {
+            margin-bottom: 1rem;
+            color: #8B4513;
+        }
+        
+        .contact-info p {
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .contact-info i {
+            margin-right: 10px;
+            color: #8B4513;
+        }
+        
+        .contact-form input, .contact-form textarea {
+            width: 100%;
+            padding: 0.8rem;
+            margin-bottom: 1rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        
+        .contact-form textarea {
+            height: 150px;
+        }
+        
+        /* Footer */
+        footer {
+            background: #333;
+            color: white;
+            padding: 3rem 0 1rem;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 1.5rem;
+            color: #8B4513;
+        }
+        
+        .footer-section p, .footer-section a {
+            color: #bbb;
+            margin-bottom: 0.5rem;
+            display: block;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-section a:hover {
+            color: #8B4513;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .social-icons a {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background: #444;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            transition: background 0.3s;
+        }
+        
+        .social-icons a:hover {
+            background: #8B4513;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #444;
+            color: #bbb;
+            font-size: 0.9rem;
+        }
+        
+        /* Mobil moslashuvchanlik */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 0.5rem;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            section {
+                padding: 3rem 0;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Sarlavha va navigatsiya -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">Osh<span>xona</span> Restaran</div>
+                <nav>
+                    <ul>
+                        <li><a href="#home">Bosh Sahifa</a></li>
+                        <li><a href="#about">Biz Haqimizda</a></li>
+                        <li><a href="#menu">Menyu</a></li>
+                        <li><a href="#services">Xizmatlar</a></li>
+                        <li><a href="#contact">Kontakt</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero qismi -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Zo'r Ta'm - Sizning Hohishingiz Bilan</h1>
+            <p>Bizning restaranimizda eng mazali va sifatli taomlarni tatib ko'ring. Tabiiy mahsulotlar va professional oshpazlar tomonidan tayyorlanadi.</p>
+            <a href="#menu" class="btn">Menyuni Ko'rish</a>
+        </div>
+    </section>
+
+    <!-- Menyu bo'limi -->
+    <section id="menu">
+        <div class="container">
+            <div class="section-title">
+                <h2>Bizning Menyu</h2>
+                <p>Har xil turdagi mazali taomlarimizdan bahramand bo'ling. Har bir taom maxsus retsept asosida tayyorlanadi.</p>
+            </div>
+            <div class="menu-items">
+                <!-- Taom 1 -->
+                <div class="menu-item">
+                    <img src="https://avatars.mds.yandex.net/i?id=dcbb8b80eba712d384e76838b53421684b05eb84-5129576-images-thumbs&n=13" alt="Pizza">
+                    <div class="menu-item-content">
+                        <h3>Italyan Pizzasi</h3>
+                        <p>Maxsus sous, pishloq, go'sht va sabzavotlar bilan tayyorlangan an'anaviy italyan pizzasi.</p>
+                        <div class="price">
+                            <span>60,000 so'm</span>
+                            <button class="btn">Buyurtma Berish</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Taom 2 -->
+                <div class="menu-item">
+                    <img src="https://i.pinimg.com/originals/54/ad/1d/54ad1d48dc3b7c09d2f38f1740f652c6.jpg" alt="Steak">
+                    <div class="menu-item-content">
+                        <h3>Steyk</h3>
+                        <p>Yumshoq mol go'shti, ziravorlar va maxsus sous bilan dasturxoning asosiy taomi.</p>
+                        <div class="price">
+                            <span>85,000 so'm</span>
+                            <button class="btn">Buyurtma Berish</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Taom 3 -->
+                <div class="menu-item">
+                    <img src="https://avatars.mds.yandex.net/i?id=d418f1391ea316ef57448ff8fbe8141a_l-5614810-images-thumbs&n=13" alt="Salad">
+                    <div class="menu-item-content">
+                        <h3></h3>
+                        <p>Yashil salat, krutonlar, parmezan pishlog'i va maxsus sezar sousi bilan.</p>
+                        <div class="price">
+                            <span>35,000 so'm</span>
+                            <button class="btn">Buyurtma Berish</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Taom 4 -->
+                <div class="menu-item">
+                    <img src="https://www.eatthis.com/wp-content/uploads/sites/4/2023/11/applebees-classic-bacon-cheeseburger-fries.jpeg?quality=82&strip=1" alt="Burger">
+                    <div class="menu-item-content">
+                        <h3>Klassik Burger</h3>
+                        <p>Yumshoq non, mol go'shti kotlet, pishloq, salat va maxsus sous bilan tayyorlangan.</p>
+                        <div class="price">
+                            <span>45,000 so'm</span>
+                            <button class="btn">Buyurtma Berish</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Taom 5 -->
+                <div class="menu-item">
+                    <img src="https://avatars.mds.yandex.net/i?id=8cffaab3d980584be04c8da622d4a66893f2af7e-5447391-images-thumbs&n=13" alt="Sushi">
+                    <div class="menu-item-content">
+                        <h3>Yapon Sushisi</h3>
+                        <p>Yang baliq, avakado va maxsus guruch bilan tayyorlangan an'anaviy yapon taomi.</p>
+                        <div class="price">
+                            <span>75,000 so'm</span>
+                            <button class="btn">Buyurtma Berish</button>
+                        </div>
+                    </div>
+                </div>
+                
+
+                
+                <!-- Taom 9 -->
+                <div class="menu-item">
+                    <img src="https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Pancakes">
+                    <div class="menu-item-content">
+                        <h3>Qaymoqli Quymoq</h3>
+                        <p>Shirin quymoqlar, qaymoq, meva va asal bilan servis qilinadi.</p>
+                        <div class="price">
+                            <span>25,000 so'm</span>
+                            <button class="btn">Buyurtma Berish</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Taom 10 -->
+                <div class="menu-item">
+                    <img src="https://pr6.zoon.ru/1Vuh_PfdO92YwtzMfK3JSQ/600x392%2Cq85/d-m2YjXSxiOkKNu4lkZKlkhfrNhZlUcsvMjyV35lybk4xupvee6o0hYUYaYlo2BpoLvNwB1IXbsZ_AjnE5Ig9Y6XQjuREKV9Vt6MXw54ou6hhS5eKioOZGPZlgE9ZBsZzK3KwY58DX7pYVTD1VGg_LFZU-1EjxP9UxkL5vzxXitwJiK5cxrWI09xMtF5UxY9PwZ4RjOJyc0Tt71qnAvd8wUyYqjOd4lD-anFQ9Tbj82ccERfFZKpS9BoSf9EiwTu0FWyiPzxRrvp9Q5L4NgGIb-o3oNnFiaoSO7VJY_EQ3bw19AMiUXIetR4Ae629hSyDp3abCeEjWpcxkPEZU80OSUzjodlnxLYYID2l3JqJKw" alt="Tacos">
+                    <div class="menu-item-content">
+                        <h3>Shashlik</h3>
+                        <p>Yumshoq tortilla, go'sht, sabzavotlar va mexika souslari bilan.</p>
+                        <div class="price">
+                            <span>40,000 so'm</span>
+                            <button class="btn">Buyurtma Berish</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Taom 11 -->
+                <div class="menu-item">
+                    <img src="https://images.unsplash.com/photo-1473093226795-af9932fe5856?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Fish">
+                    <div class="menu-item-content">
+                        <h3>Dengiz Mahsulotlari</h3>
+                        <p>Yang baliq, qisqichbaqalar va mollyuskalar aralashmasi.</p>
+                        <div class="price">
+                            <span>90,000 so'm</span>
+                            <button class="btn">Buyurtma Berish</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Taom 12 -->
+                <div class="menu-item">
+                    <img src="https://avatars.mds.yandex.net/i?id=cd006cf73664071de22c96c949af9e65_l-12901607-images-thumbs&n=13" alt="Risotto">
+                    <div class="menu-item-content">
+                        <h3>Kakteyl</h3>
+                        <p>Kremli guruch, yangi mantarlar va parmezan pishlog'i bilan.</p>
+                        <div class="price">
+                            <span>65,000 so'm</span>
+                            <button class="btn">Buyurtma Berish</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Taom 13 -->
+                <div class="menu-item">
+                    <img src="https://yandex-images.clstorage.net/uUS97k414/c1198ae8wCtt/1e9a7GnfirJvX4F_NSub-U8FtSHoU0VozIVdvD-P5aYvop9zf1_esbNbMTlcqt8zFAM2-zAA8TvcempGbbBfePHLnth4es-Gfrs1v0W72g3-0TUlmZZl2b01GC0aXyBWT8Q5BC0o-MZQKcN-Tm56RuEDUjqUYZdYPTsq0HthaU327CkMLl97ksqfcZx12KjPPXSUtEjnFRg4ZcluDx5kEWqHOuTcWvmkkarCrDyuyQdToGPe1xHVOxlreiMboxi_lG2rv64OaqGpHNINBxn53o53xIVL5Ke62ge6ny1ftXB6lshFv8j75TF7Iewt__oWIhIy3VWT1SnpKOlAKLKJPOUOaY5OTgvyGB4BD_bLuQ7e9rXnaGSmqPpF-H4u3fcCCNXalbxr-aRhigPc7Y9bdvFQY100I-Y6WYi4Q6mwiwzknutdvj9qcxutgz6mK-lc7qW3ZYi0Nyuo9prvDU73wbv2u9Z_-bgGU6uzTBzvyRYSQiEMtSLXOftZ6uGokTrPB-5ar06_2XAKjPLvdgnZT9-lxrcplfUYOPU4fy8_pVLKllikf1oJR6PKE9_OzUsWgZJBnuXSB8rZWutDqnDJXrQs6y19LToiy5xwP7XaaT6s1dT0uoZ3iuv1ic5-f_bR-6SYhU3pq2bBSvIPzJ9oRqIyAQ63sqS7Cfsq8AsBSW6E_4ncza5q0GkscSz3GOkPLMRmVri01rm6dhuMP55XQvqFuYe_CYsU8CjSTP7-uhQRkJLfF9OWKvmqSLHrcbuslS47H73_SoM5H2MdRDq63L73Z2UqlCa6aYRITT0fBuMaRtumrcpblAOIYo2sHxk0EzHxL3Zxtdm52TjxqWKbTyQ8ad4snlqjKK8iL1RpOg9styaVifbF2JoUOb0MneWh--fadi4beXThasM8v59JN0Jxg5xGIieLWHpr8ihiCxxXD5pfvQwZk8k_YsxVu2tcvMWXBkh0VZuJ5xnNI" alt="Kebab">
+                    <div class="menu-item-content">
+                        <h3>Osh</h3>
+                        <p>An'anaviy turkcha marinadlangan go'sht, non va salat bilan.</p>
+                        <div class="price">
+                            <span>70,000 so'm</span>
+                            <button class="btn">Buyurtma Berish</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Taom 14 -->
+                <div class="menu-item">
+                    <img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Dessert">
+                    <div class="menu-item-content">
+                        <h3>Chokoladli Desert</h3>
+                        <p>Qaymoqli chokolad, mevalar va shirin souslar bilan.</p>
+                        <div class="price">
+                            <span>35,000 so'm</span>
+                            <button class="btn">Buyurtma Berish</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Taom 15 -->
+                <div class="menu-item">
+                    <img src="https://i.ytimg.com/vi/c_2Uj8TX_nY/maxresdefault.jpg" alt="Drinks">
+                    <div class="menu-item-content">
+                        <h3>Mevali Desert</h3>
+                        <p>Turli xil alkogolsiz kokteyllar, sharbatlar va sovuq ichimliklar.</p>
+                        <div class="price">
+                            <span>20,000 so'm</span>
+                            <button class="btn">Buyurtma Berish</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Xizmatlar bo'limi -->
+    <section class="services" id="services">
+        <div class="container">
+            <div class="section-title">
+                <h2>Bizning Xizmatlar</h2>
+                <p>Biz mijozlarimizga eng yaxshi xizmat ko'rsatish uchun turli imkoniyatlarni taklif etamiz.</p>
+            </div>
+            <div class="service-items">
+                <div class="service-item">
+                    <i class="fas fa-utensils"></i>
+                    <h3>Yuqori sifatli ovqat</h3>
+                    <p>Faqat tabiiy va yangi mahsulotlardan foydalanamiz.</p>
+                </div>
+                <div class="service-item">
+                    <i class="fas fa-shipping-fast"></i>
+                    <h3>Tez yetkazib berish</h3>
+                    <p>Buyurtmangiz 30 daqiqa ichida yetkazib beriladi.</p>
+                </div>
+                <div class="service-item">
+                    <i class="fas fa-concierge-bell"></i>
+                    <h3>Professional xizmat</h3>
+                    <p>Bizning xodimlarimiz yuqori malakaga ega.</p>
+                </div>
+                <div class="service-item">
+                    <i class="fas fa-calendar-alt"></i>
+                    <h3>Maxsus tadbirlar</h3>
+                    <p>Toy, tug'ilgan kun va boshqa tadbirlaringizni uyushtiramiz.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Kontakt bo'limi -->
+    <section id="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2>Biz Bilan Bog'laning</h2>
+                <p>Savollaringiz yoki takliflaringiz bo'lsa, bizga murojaat qiling.</p>
+            </div>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h3>Kontakt Ma'lumotlari</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> Toshkent shahar, Yunusobod tumani</p>
+                    <p><i class="fas fa-phone"></i> +998 90 123 45 67</p>
+                    <p><i class="fas fa-envelope"></i> info@oshxona-restaran.uz</p>
+                    <p><i class="fas fa-clock"></i> Dushanba-Yakshanba: 9:00 - 23:00</p>
+                    
+                    <h3>Ijtimoiy Tarmoqlar</h3>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-telegram"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <h3>Xabar Qoldiring</h3>
+                    <form id="contactForm">
+                        <input type="text" placeholder="Ismingiz" required>
+                        <input type="email" placeholder="Email manzilingiz" required>
+                        <input type="text" placeholder="Mavzu" required>
+                        <textarea placeholder="Xabaringiz" required></textarea>
+                        <button type="submit" class="btn">Xabar Yuborish</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Oshxona Restaran</h3>
+                    <p>Bizning restaranimizda eng mazali va sifatli taomlarni tatib ko'ring. Tabiiy mahsulotlar va professional oshpazlar tomonidan tayyorlanadi.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Tez Havolalar</h3>
+                    <a href="#home">Bosh Sahifa</a>
+                    <a href="#about">Biz Haqimizda</a>
+                    <a href="#menu">Menyu</a>
+                    <a href="#contact">Kontakt</a>
+                </div>
+                <div class="footer-section">
+                    <h3>Aloqa</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> Toshkent shahar, Yunusobod tumani</p>
+                    <p><i class="fas fa-phone"></i> +998 90 123 45 67</p>
+                    <p><i class="fas fa-envelope"></i> info@oshxona-restaran.uz</p>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Oshxona Restaran. Barcha huquqlar himoyalangan.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Kontakt formasi uchun JavaScript
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Xabaringiz yuborildi! Tez orada siz bilan bog\'lanamiz.');
+            this.reset();
+        });
+        
+        // Buyurtma berish tugmalari uchun
+        document.querySelectorAll('.menu-item .btn').forEach(button => {
+            button.addEventListener('click', function() {
+                const itemName = this.closest('.menu-item').querySelector('h3').textContent;
+                alert(`"${itemName}" buyurtmangiz qabul qilindi! Tez orada siz bilan bog'lanamiz.`);
+            });
+        });
+        
+        // Yumshoq skroll navigatsiya uchun
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                window.scrollTo({
+                    top: targetElement.offsetTop - 70,
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
